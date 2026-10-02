@@ -48,7 +48,7 @@ float pedirNotas(char string[]){
 	scanf("%f", &notas);
 	
 	return notas;		
-	}
+}
 
 float calcularMedia(TipoAluno aluno){
 	float somarNotas = 0;
@@ -61,7 +61,6 @@ float calcularMedia(TipoAluno aluno){
 	media = somarNotas / MAXNOTAS;
 	return media;
 }
-
 
 void receberDados(TipoAluno aluno[MAXALUNO], int posicao){
 		
@@ -76,8 +75,7 @@ void receberDados(TipoAluno aluno[MAXALUNO], int posicao){
 				aluno[posicao].notas[0] = pedirNotas("primeiro");
 				aluno[posicao].notas[1] = pedirNotas("segundo");
 				
-				aluno[posicao].media = calcularMedia(aluno[posicao]);
-				
+				aluno[posicao].media = calcularMedia(aluno[posicao]);			
 }
 
 void mostrarDados(TipoAluno aluno[MAXALUNO], int posicao){
@@ -92,7 +90,6 @@ void mostrarDados(TipoAluno aluno[MAXALUNO], int posicao){
 
 int buscaSequencial(TipoAluno aluno[MAXALUNO], char nomeBusca[30]){
 	
-
 	for(int i = 0; i < MAXALUNO; i++){
 		if(strcmp(aluno[i].nome, nomeBusca)== 0){
 			return i;
@@ -110,9 +107,7 @@ void calcularAprovados(TipoAluno aluno[MAXALUNO], int posicao){
 
 int main(int argc, char *argv[]) {
 	
-
 	setlocale(LC_ALL, "Portuguese");
-	
 
 	int opcao;
 	int posicao = 0;
@@ -124,82 +119,76 @@ int main(int argc, char *argv[]) {
 		
 		switch(opcao){
 		
-			case 1:
-				receberDados(aluno, posicao);
-				posicao++;
-				system("pause");
-				system("cls");
-			break;
+		case 1:
+			receberDados(aluno, posicao);
+			posicao++;
+			system("pause");
+			system("cls");
+		break;
 		
-			case 2:
+		case 2:
 				
-				if(posicao == 0){
-					printf("Nenhum aluno cadastrado!!!");
-				}else{
-					printf("\n === ALUNOS CADASTRADOS ===\n\n");
-					for(int i = 0; i < posicao; i++){
+			if(posicao == 0){
+				printf("Nenhum aluno cadastrado!!!");
+			}else{
+				printf("\n === ALUNOS CADASTRADOS ===\n\n");
+				for(int i = 0; i < posicao; i++){
 						
-					mostrarDados(aluno, i);
-					}
+				mostrarDados(aluno, i);
 				}
+			}
 					
-				system("pause");
-				system("cls");
-			break;
+			system("pause");
+			system("cls");
+		break;
 			
-			case 3:
+		case 3:
 				
-				if(posicao == 0){
-					printf("Nenhum aluno cadastrado!!!");
-				}else{
+			if(posicao == 0){
+				printf("Nenhum aluno cadastrado!!!");
+			}else{
 				printf("Qual aluno deseja buscar? ");
 				fgets(nomeBusca, sizeof(nomeBusca), stdin);
 				nomeBusca[strcspn(nomeBusca, "\n")] = '\0';
 				
 				posicao = buscaSequencial(aluno, nomeBusca);
 					
-					if(posicao != -1){
-						printf("\n==== DADOS DO ALUNO ====\n\n"
-						"Nome: %s\n"
-						"Idade: %d\n"
-						"1º nota: %.2f\n"
-						"2º nota: %.2f\n"
-						"Media: %.2f\n", aluno[posicao].nome, aluno[posicao].idade, aluno[posicao].notas[0], aluno[posicao].notas[1], aluno[posicao].media);
-					}else{
-						printf("Aluno não encontrado!");
-					}
-				}
-				system("pause");
-				system("cls");
-			break;
-			
-			case 4:
-				
-				if(posicao == 0){
-					printf("Nenhum aluno cadastrado!!!");
+				if(posicao != -1){
+					mostrarDados(aluno, posicao);
 				}else{
-					printf("\n === ALUNOS APROVADOS ===\n\n");
-					for(int i = 0; i < posicao; i++){
-						
-					calcularAprovados(aluno, i);
-					}
+					printf("Aluno não encontrado!");
 				}
-				
-				system("pause");
-				system("cls");
-			break;
+			}
+			system("pause");
+			system("cls");
+		break;
 			
-			case 5:
-				
-				printf("Encerrando programa...");
-			break;
+		case 4:
 			
-			default:
-				system("cls");
-				printf("\nOpção inválida! Tente novamente.\n");
-		}
+			if(posicao == 0){
+				printf("Nenhum aluno cadastrado!!!");
+			}else{
+				printf("\n === ALUNOS APROVADOS ===\n\n");
+				
+				for(int i = 0; i < MAXALUNO; i++){				
+				calcularAprovados(aluno, i);
+				}
+			}
+				
+			system("pause");
+			system("cls");
+		break;
+		
+		case 5:
+				
+			printf("Encerrando programa...");
+		break;
+			
+		default:
+			system("cls");
+			printf("\nOpção inválida! Tente novamente.\n");
+		}	
 	}while(opcao != 5);
-	
 	
 	return 0;
 }
