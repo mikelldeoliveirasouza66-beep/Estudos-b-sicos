@@ -5,8 +5,8 @@ public class miniRPG {
         
         Scanner teclado = new Scanner(System.in);
 
-    int monstro = 40;
-    int jogador = 40;
+    int monstro = 100;
+    int jogador = 100;
     int i = 1;
 
     do{
