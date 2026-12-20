@@ -130,20 +130,24 @@ void concluirTarefa(TipoTarefa tarefa[], int posicao)
     if (tarefa[indice].status != 2)
     {
         mostrarTarefa(tarefa[indice]);
-        printf("Certeza que deseja mudar o status da tarefa? Digite 1 para sim ou 2 para não: ");
-        scanf("%d", &mudar);
         do
         {
+            printf("Certeza que deseja mudar o status da tarefa? Digite 1 para sim ou 2 para não: ");
+            scanf("%d", &mudar);
             if (mudar == 1)
             {
                 tarefa[indice].status = 2;
                 printf("\nTarefa concluída com sucesso!\n");
             }
+            else if (mudar == 2)
+            {
+                printf("\nOperação cancelada!");
+            }
             else
             {
                 printf("\nInforme 1 ou 2: ");
             }
-        }while(tarefa[indice].status != 1 || tarefa[indice].status != 2);
+        } while (mudar != 1 && mudar != 2);
     }
     else
     {
@@ -211,6 +215,7 @@ int main()
 
     int opcao;
     int posicao = 0;
+    int codigoBuscado;
 
     TipoTarefa tarefa[MAXTAREFA];
 
